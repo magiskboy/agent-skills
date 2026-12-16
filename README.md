@@ -24,6 +24,7 @@ npx skills add https://github.com/magiskboy/agent-skills --skill <skill-name>
 | [report-builder](report-builder/) | Build polished reports in Markdown or HTML — slides, charts, tables, diagrams, maps, math, and more via routed client libraries. | `npx skills add https://skills.nkthanh.dev --skill report-builder` |
 | [tauri-apps-development](tauri-apps-development/) | Conventions and workflows for Tauri v2 desktop apps (React + TypeScript frontend, Rust backend) — IPC, state, SQLite, capabilities, testing, and release. | `npx skills add https://skills.nkthanh.dev --skill tauri-apps-development` |
 | [dockerfile-builder](dockerfile-builder/) | Production-ready multi-stage Dockerfiles for Python (uv), Vite React, Next.js, and Python+Vite bundled monorepos — nginx SPA hosting, OCI labels, image size optimization. | `npx skills add https://skills.nkthanh.dev --skill dockerfile-builder` |
+| [python](python/) | Python conventions for style, performance, design, tooling, and libraries — PEP 8, Ruff, mypy, uv, and recommended stacks for machine learning and web APIs. | `npx skills add https://skills.nkthanh.dev --skill python` |
 
 ## Install locally
 

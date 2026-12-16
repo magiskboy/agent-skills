@@ -4,3 +4,4 @@ deploy/index.html
 deploy/assets/
 deploy/assets/site.js
 deploy/skills/
+__pycache__
