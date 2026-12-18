@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Báo cáo kết quả kinh doanh Quý 4/2026</title>
+  <style>
+/* =====================================================================
+   write-document — design system cho tài liệu (in ấn & màn hình)
+   Nền sáng, thân thiện in ấn. Một màu nhấn (navy). Body serif, heading sans.
+   ===================================================================== */
+
+:root {
+  /* type scale */
+  --fs-base: 11pt;
+  --fs-small: 9.5pt;
+  --fs-h1: 22pt;
+  --fs-h2: 15pt;
+  --fs-h3: 12.5pt;
+  --lh: 1.55;
+
+  /* spacing scale */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 18px;
+  --sp-5: 28px;
+  --sp-6: 44px;
+
+  /* color — low-chroma, print-friendly */
+  --ink: #1a1a1a;
+  --ink-soft: #4a4a4a;
+  --muted: #777;
+  --line: #e2e2e2;
+  --bg: #ffffff;
+  --accent: #1f3a5f;      /* navy */
+  --accent-soft: #eef2f7;
+
+  /* callout tints */
+  --info-bd: #1f3a5f;   --info-bg: #eef2f7;
+  --warn-bd: #9a6b00;   --warn-bg: #fdf6e6;
+  --ok-bd:   #2f6f3e;   --ok-bg:   #edf6ef;
+  --danger-bd:#9b2c2c;  --danger-bg:#fbecec;
+
+  --measure: 72ch;        /* độ rộng dòng đọc dễ chịu */
+
+  --font-body: Georgia, "Times New Roman", "Noto Serif", serif;
+  --font-head: system-ui, "Segoe UI", Roboto, Arial, "Noto Sans", sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+  counter-reset: h2 fig;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: var(--fs-base); }
+
+body {
+  margin: 0 auto;
+  max-width: var(--measure);
+  padding: var(--sp-6) var(--sp-5);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: var(--lh);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---- cover / tiêu đề tài liệu ---- */
+.cover { margin-bottom: var(--sp-6); }
+.cover-title {
+  font-family: var(--font-head);
+  font-size: var(--fs-h1);
+  line-height: 1.15;
+  color: var(--accent);
+  margin: 0 0 var(--sp-2);
+  font-weight: 700;
+}
+.cover-subtitle { font-size: 13pt; color: var(--ink-soft); margin: 0 0 var(--sp-3); }
+.cover-meta { font-family: var(--font-head); font-size: var(--fs-small); color: var(--muted); }
+.cover-meta span + span::before { content: " · "; }
+
+/* ---- headings ---- */
+.doc-h { font-family: var(--font-head); color: var(--ink); line-height: 1.25; }
+h1.doc-h { font-size: var(--fs-h1); margin: var(--sp-6) 0 var(--sp-3); color: var(--accent); }
+h2.doc-h {
+  font-size: var(--fs-h2);
+  margin: var(--sp-5) 0 var(--sp-2);
+  padding-bottom: var(--sp-1);
+  border-bottom: 1px solid var(--line);
+  counter-increment: h2;
+  counter-reset: h3;
+}
+h2.doc-h::before { content: counter(h2) ". "; color: var(--accent); font-weight: 700; }
+h3.doc-h { font-size: var(--fs-h3); margin: var(--sp-4) 0 var(--sp-2); counter-increment: h3; }
+h3.doc-h::before { content: counter(h2) "." counter(h3) " "; color: var(--accent); }
+h4.doc-h, h5.doc-h, h6.doc-h { font-size: var(--fs-base); margin: var(--sp-3) 0 var(--sp-1); }
+
+/* ---- paragraph & inline ---- */
+.doc-p { margin: 0 0 var(--sp-3); }
+a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--accent-soft);
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+/* ---- lists ---- */
+.doc-list { margin: 0 0 var(--sp-3) var(--sp-4); padding: 0; }
+.doc-list li { margin: var(--sp-1) 0; }
+
+/* ---- table ---- */
+.doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--sp-3) 0 var(--sp-4);
+  font-size: var(--fs-small);
+  font-family: var(--font-head);
+}
+.doc-table caption {
+  caption-side: bottom;
+  color: var(--muted);
+  font-size: var(--fs-small);
+  text-align: left;
+  padding-top: var(--sp-2);
+}
+.doc-table th, .doc-table td {
+  border: 1px solid var(--line);
+  padding: var(--sp-2) var(--sp-3);
+  text-align: left;
+  vertical-align: top;
+}
+.doc-table thead th { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.doc-table tbody tr:nth-child(even) { background: #fafbfc; }
+
+/* ---- figure ---- */
+.doc-figure { margin: var(--sp-4) 0; text-align: center; }
+.doc-figure img { max-width: 100%; height: auto; border: 1px solid var(--line); }
+.doc-figure figcaption {
+  counter-increment: fig;
+  font-family: var(--font-head);
+  font-size: var(--fs-small);
+  color: var(--muted);
+  margin-top: var(--sp-2);
+}
+.doc-figure figcaption::before { content: "Hình " counter(fig) ". "; color: var(--accent); font-weight: 700; }
+
+/* ---- callout ---- */
+.doc-callout {
+  margin: var(--sp-3) 0;
+  padding: var(--sp-3) var(--sp-4);
+  border-left: 4px solid var(--info-bd);
+  background: var(--info-bg);
+  border-radius: 0 4px 4px 0;
+}
+.doc-callout__title { font-family: var(--font-head); font-weight: 700; margin: 0 0 var(--sp-1); }
+.doc-callout__body { margin: 0; }
+.doc-callout--warning { border-left-color: var(--warn-bd); background: var(--warn-bg); }
+.doc-callout--success { border-left-color: var(--ok-bd);   background: var(--ok-bg); }
+.doc-callout--danger  { border-left-color: var(--danger-bd); background: var(--danger-bg); }
+
+/* ---- code block ---- */
+.doc-code {
+  margin: var(--sp-3) 0;
+  padding: var(--sp-3) var(--sp-4);
+  background: #f6f8fa;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow-x: auto;
+  font-size: var(--fs-small);
+}
+.doc-code code { background: none; padding: 0; }
+
+/* ---- blockquote ---- */
+.doc-quote {
+  margin: var(--sp-3) 0;
+  padding: var(--sp-2) var(--sp-4);
+  border-left: 3px solid var(--line);
+  color: var(--ink-soft);
+  font-style: italic;
+}
+.doc-quote cite { display: block; font-style: normal; font-size: var(--fs-small); color: var(--muted); margin-top: var(--sp-1); }
+
+/* ---- divider ---- */
+.doc-divider { border: none; border-top: 1px solid var(--line); margin: var(--sp-5) 0; }
+
+/* ---- table of contents ---- */
+.doc-toc { margin: var(--sp-4) 0 var(--sp-5); font-family: var(--font-head); }
+.doc-toc__title { font-size: var(--fs-h3); color: var(--accent); margin: 0 0 var(--sp-2); }
+.doc-toc ul { list-style: none; margin: 0; padding: 0; }
+.doc-toc li { margin: var(--sp-1) 0; }
+.doc-toc .doc-toc__l2 { margin-left: 0; }
+.doc-toc .doc-toc__l3 { margin-left: var(--sp-4); font-size: var(--fs-small); }
+.doc-toc a { text-decoration: none; color: var(--ink); }
+
+/* ---- page break utility ---- */
+.page-break { break-before: page; }
+
+/* ---- print / PDF ---- */
+@page { size: A4; }
+@media print {
+  body { max-width: none; padding: 0; }
+  a { color: inherit; }
+  h1.doc-h, h2.doc-h, h3.doc-h { break-after: avoid; }
+  .doc-table, .doc-figure, .doc-callout, .doc-code, .doc-quote { break-inside: avoid; }
+  tr, img { break-inside: avoid; }
+}
+
+  </style>
+</head>
+<body>
+  
+  <header class="cover">
+    <h1 class="cover-title">Báo cáo kết quả kinh doanh Quý 4/2026</h1>
+    <p class="cover-subtitle">Phòng Tài chính — Công ty Ví dụ</p>
+    
+    <p class="cover-meta">
+      <span>Nguyễn Văn A</span>
+      <span>2026-12-18</span>
+    </p>
+    
+  </header>
+  
+  <main>
+<nav class="doc-toc">
+  <h2 class="doc-toc__title">Mục lục</h2>
+  <ul>
+    <li class="doc-toc__l2"><a href="#sec-1">Tóm tắt</a></li>
+    <li class="doc-toc__l2"><a href="#sec-4">Kết quả tài chính</a></li>
+    <li class="doc-toc__l2"><a href="#sec-8">Phân tích</a></li>
+    <li class="doc-toc__l3"><a href="#sec-9">Động lực tăng trưởng</a></li>
+    <li class="doc-toc__l3"><a href="#sec-11">Rủi ro</a></li>
+    <li class="doc-toc__l2"><a href="#sec-14">Khuyến nghị</a></li>
+  </ul>
+</nav>
+<h2 id="sec-1" class="doc-h doc-h2">Tóm tắt</h2>
+<p class="doc-p">Quý 4 ghi nhận doanh thu <strong>120 tỷ đồng</strong>, tăng <em>12%</em> so với quý trước, chủ yếu nhờ nhóm sản phẩm mới. Biên lợi nhuận cải thiện nhờ tối ưu chi phí vận hành.</p>
+<div class="doc-callout doc-callout--success">
+  <p class="doc-callout__title">Kết luận chính</p>
+  <p class="doc-callout__body">Hoàn thành <strong>103%</strong> kế hoạch doanh thu năm. Đề xuất giữ nguyên chiến lược cho Quý 1/2027.</p>
+</div>
+<h2 id="sec-4" class="doc-h doc-h2">Kết quả tài chính</h2>
+<p class="doc-p">Chi tiết các chỉ tiêu chính trong quý được tổng hợp ở bảng dưới.</p>
+<table class="doc-table">
+  <caption>So sánh chỉ tiêu tài chính Quý 3 và Quý 4/2026</caption>
+  <thead><tr><th>Hạng mục</th><th>Quý 3</th><th>Quý 4</th><th>Thay đổi</th></tr></thead>
+  <tbody>
+    <tr><td>Doanh thu</td><td>107 tỷ</td><td>120 tỷ</td><td>+12%</td></tr>
+    <tr><td>Chi phí</td><td>78 tỷ</td><td>80 tỷ</td><td>+3%</td></tr>
+    <tr><td>Lợi nhuận gộp</td><td>29 tỷ</td><td>40 tỷ</td><td>+38%</td></tr>
+  </tbody>
+</table>
+<figure class="doc-figure">
+  <img src="chart.svg" alt="Biểu đồ cột doanh thu theo tháng">
+  <figcaption>Doanh thu theo tháng (T8–T12), đơn vị: tỷ đồng</figcaption>
+</figure>
+<h2 id="sec-8" class="doc-h doc-h2">Phân tích</h2>
+<h3 id="sec-9" class="doc-h doc-h3">Động lực tăng trưởng</h3>
+<ul class="doc-list">
+  <li>Nhóm sản phẩm mới đóng góp 18% doanh thu quý</li>
+  <li>Chi phí vận hành giảm nhờ tự động hóa quy trình</li>
+  <li>Tỷ lệ giữ chân khách hàng đạt 94%</li>
+</ul>
+<h3 id="sec-11" class="doc-h doc-h3">Rủi ro</h3>
+<div class="doc-callout doc-callout--warning">
+  <p class="doc-callout__title">Lưu ý</p>
+  <p class="doc-callout__body">Số liệu Quý 4 <strong>chưa qua kiểm toán</strong>; con số cuối cùng có thể lệch trong biên độ ±2%.</p>
+</div>
+<div class="page-break"></div>
+<h2 id="sec-14" class="doc-h doc-h2">Khuyến nghị</h2>
+<ol class="doc-list">
+  <li>Duy trì ngân sách marketing cho nhóm sản phẩm mới</li>
+  <li>Mở rộng tự động hóa sang khối chăm sóc khách hàng</li>
+  <li>Rà soát lại dự báo dòng tiền trước ngày 15/01/2027</li>
+</ol>
+<blockquote class="doc-quote"><p>Tăng trưởng bền vững đến từ việc giữ chân khách hàng cũ, không chỉ từ khách mới.</p><cite>Trích định hướng chiến lược 2027</cite></blockquote>
+<hr class="doc-divider">
+<p class="doc-p">Liên hệ phòng Tài chính để xem số liệu chi tiết: xem thêm tại <a href="https://example.com/finance">cổng nội bộ</a>.</p>
+  </main>
+</body>
+</html>

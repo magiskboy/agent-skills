@@ -1,0 +1,69 @@
+{# =====================================================================
+   Macro cho từng component. Bộ lọc `md` render inline markdown
+   (**đậm**, *nghiêng*, `code`, [text](url)) và trả về HTML an toàn.
+   Text thường ({{ x }}) được Jinja tự escape.
+   ===================================================================== #}
+
+{% macro heading(b) -%}
+<h{{ b.level }} id="{{ b.id }}" class="doc-h doc-h{{ b.level }}">{{ b.text }}</h{{ b.level }}>
+{%- endmacro %}
+
+{% macro paragraph(b) -%}
+<p class="doc-p">{{ b.text | md }}</p>
+{%- endmacro %}
+
+{% macro list(b) -%}
+{% set tag = 'ol' if b.ordered else 'ul' -%}
+<{{ tag }} class="doc-list">
+{% for it in b['items'] %}  <li>{{ it | md }}</li>
+{% endfor %}</{{ tag }}>
+{%- endmacro %}
+
+{% macro table(b) -%}
+<table class="doc-table">
+{% if b.caption %}  <caption>{{ b.caption }}</caption>
+{% endif %}{% if b.columns %}  <thead><tr>{% for c in b.columns %}<th>{{ c | md }}</th>{% endfor %}</tr></thead>
+{% endif %}  <tbody>
+{% for row in b.rows %}    <tr>{% for cell in row %}<td>{{ cell | md }}</td>{% endfor %}</tr>
+{% endfor %}  </tbody>
+</table>
+{%- endmacro %}
+
+{% macro figure(b) -%}
+<figure class="doc-figure">
+  <img src="{{ b.src }}"{% if b.alt %} alt="{{ b.alt }}"{% endif %}>
+{% if b.caption %}  <figcaption>{{ b.caption | md }}</figcaption>
+{% endif %}</figure>
+{%- endmacro %}
+
+{% macro callout(b) -%}
+<div class="doc-callout doc-callout--{{ b.variant | default('info') }}">
+{% if b.title %}  <p class="doc-callout__title">{{ b.title }}</p>
+{% endif %}  <p class="doc-callout__body">{{ b.text | md }}</p>
+</div>
+{%- endmacro %}
+
+{% macro code(b) -%}
+<pre class="doc-code"><code{% if b.lang %} class="language-{{ b.lang }}"{% endif %}>{{ b.code }}</code></pre>
+{%- endmacro %}
+
+{% macro blockquote(b) -%}
+<blockquote class="doc-quote"><p>{{ b.text | md }}</p>{% if b.cite %}<cite>{{ b.cite }}</cite>{% endif %}</blockquote>
+{%- endmacro %}
+
+{% macro divider(b) -%}
+<hr class="doc-divider">
+{%- endmacro %}
+
+{% macro page_break(b) -%}
+<div class="page-break"></div>
+{%- endmacro %}
+
+{% macro toc(b) -%}
+<nav class="doc-toc">
+  <h2 class="doc-toc__title">{{ b.title | default('Mục lục') }}</h2>
+  <ul>
+{% for e in b.entries %}    <li class="doc-toc__l{{ e.level }}"><a href="#{{ e.id }}">{{ e.text }}</a></li>
+{% endfor %}  </ul>
+</nav>
+{%- endmacro %}
