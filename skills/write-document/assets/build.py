@@ -71,6 +71,12 @@ DISPATCH = {
     "divider": _comps.divider,
     "page_break": _comps.page_break,
     "toc": _comps.toc,
+    "metadata": _comps.metadata,
+    "stats": _comps.stats,
+    "steps": _comps.steps,
+    "checklist": _comps.checklist,
+    "definitions": _comps.definitions,
+    "diagram": _comps.diagram,
 }
 
 
@@ -98,6 +104,7 @@ def preprocess(doc: dict) -> None:
         if b.get("type") == "toc":
             max_level = b.get("max_level", 3)
             b.setdefault("entries", [e for e in entries if e["level"] <= max_level])
+    doc["meta"]["_has_diagram"] = any(b.get("type") == "diagram" for b in doc["blocks"])
 
 
 def render_block(b: dict) -> str:
@@ -127,6 +134,14 @@ def render_pdf(html_path: Path, pdf_path: Path) -> bool:
             browser = p.chromium.launch(args=["--no-sandbox"])
             page = browser.new_page()
             page.goto(url, wait_until="networkidle")
+            try:
+                page.wait_for_function(
+                    "() => !document.querySelector('.mermaid') || "
+                    "document.documentElement.dataset.mermaidReady === '1'",
+                    timeout=8000,
+                )
+            except Exception:
+                pass
             page.pdf(
                 path=str(pdf_path),
                 format="A4",

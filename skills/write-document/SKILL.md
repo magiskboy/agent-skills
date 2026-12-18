@@ -92,9 +92,19 @@ File này là **index**. Chỉ đọc reference cần cho bước hiện tại
 }
 ```
 
-- Các block hỗ trợ: `heading, paragraph, list, table, figure` (alias `image`),
-  `callout` (`info|warning|success|danger`), `code`, `blockquote`, `divider`,
-  `page_break`, `toc`.
+- Block cơ bản: `heading, paragraph, list, table, figure` (alias `image`),
+  `callout` (`info|warning|success|danger`), `code` (có `filename`, `lang`),
+  `blockquote`, `divider`, `page_break`, `toc`.
+- Block kỹ thuật (báo cáo/đề xuất/bàn giao):
+  - `metadata` — bảng key/value: `fields: [{label, value}]`. Dùng cho header
+    tài liệu/bàn giao (Dịch vụ, Phiên bản, Người bàn giao…).
+  - `stats` — dãy KPI: `items: [{value, label, note?}]`.
+  - `steps` — quy trình: `items: [{title, text?, code?, lang?}]`.
+  - `checklist` — nghiệm thu: `items: [{text, checked?}]`.
+  - `definitions` — thuật ngữ: `items: [{term, desc}]`.
+  - `diagram` — sơ đồ Mermaid: `{code, caption?}`. **Cần mạng tới
+    cdn.jsdelivr.net** để render; nếu bị chặn sẽ hiện source Mermaid trong
+    khung (fallback). Môi trường offline nên dùng `figure` với ảnh SVG thay thế.
 - Trong các trường text được dùng **markdown inline**: `**đậm**`, `*nghiêng*`,
   `` `code` ``, `[chữ](https://url)`.
 - `toc` tự sinh mục lục từ các heading (đến `max_level`); heading được tự đánh
@@ -127,5 +137,9 @@ python assets/build.py content.json -o out/ --html
 
 ## Ví dụ chạy được
 
-[examples/sample-report/](examples/sample-report/) — `content.json` kèm
-`document.html` và `document.pdf` đã render.
+- [examples/sample-report/](examples/sample-report/) — báo cáo: toc, table,
+  figure, callout, list, blockquote.
+- [examples/handover/](examples/handover/) — tài liệu bàn giao kỹ thuật:
+  metadata, stats, diagram, steps, code+filename, definitions, checklist.
+
+Mỗi thư mục có `content.json` kèm `document.html` và `document.pdf` đã render.

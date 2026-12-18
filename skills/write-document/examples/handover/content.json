@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "title": "Tài liệu bàn giao dịch vụ Payment API",
+    "subtitle": "Từ nhóm Platform sang nhóm Vận hành",
+    "author": "Nguyễn Văn A",
+    "date": "2026-12-18",
+    "doc_type": "generic",
+    "lang": "vi"
+  },
+  "blocks": [
+    { "type": "metadata", "fields": [
+      { "label": "Dịch vụ", "value": "`payment-api`" },
+      { "label": "Phiên bản", "value": "v2.4.0" },
+      { "label": "Repository", "value": "[github.com/acme/payment-api](https://github.com/acme/payment-api)" },
+      { "label": "Người bàn giao", "value": "Nguyễn Văn A (Platform)" },
+      { "label": "Người tiếp nhận", "value": "Trần Thị B (Vận hành)" },
+      { "label": "Trạng thái", "value": "**Production** — 1.2M request/ngày" }
+    ] },
+
+    { "type": "toc", "title": "Mục lục", "max_level": 2 },
+
+    { "type": "heading", "level": 2, "text": "Tổng quan" },
+    { "type": "paragraph", "text": "`payment-api` xử lý khởi tạo và đối soát giao dịch cho toàn hệ thống. Tài liệu này bàn giao quyền vận hành, kèm quy trình triển khai, giám sát và xử lý sự cố." },
+    { "type": "stats", "items": [
+      { "value": "99.95%", "label": "Uptime (90 ngày)", "note": "SLA cam kết 99.9%" },
+      { "value": "142ms", "label": "p95 latency" },
+      { "value": "1.2M", "label": "Request/ngày" },
+      { "value": "6", "label": "Service phụ thuộc" }
+    ] },
+
+    { "type": "heading", "level": 2, "text": "Kiến trúc" },
+    { "type": "diagram", "caption": "Luồng xử lý một giao dịch thanh toán", "code": "flowchart LR\n  C[Client] --> G[API Gateway]\n  G --> P[payment-api]\n  P --> DB[(Postgres)]\n  P --> Q[Kafka]\n  Q --> S[settlement-worker]" },
+
+    { "type": "heading", "level": 2, "text": "Triển khai" },
+    { "type": "steps", "items": [
+      { "title": "Lấy cấu hình môi trường", "text": "Biến môi trường nằm trong Vault, path `secret/payment-api/prod`." },
+      { "title": "Build image", "text": "CI tự build khi merge vào `main`.", "code": "docker build -t payment-api:$(git rev-parse --short HEAD) .", "lang": "bash" },
+      { "title": "Deploy", "text": "Dùng Helm, luôn deploy **canary 10%** trước khi mở full.", "code": "helm upgrade payment-api ./chart -f values.prod.yaml", "lang": "bash" },
+      { "title": "Kiểm tra sau deploy", "text": "Xác nhận healthcheck và dashboard không có lỗi tăng đột biến." }
+    ] },
+    { "type": "callout", "variant": "danger", "title": "Cảnh báo", "text": "**Không** chạy migration DB khi đang giờ cao điểm (9–11h, 14–16h). Migration phải chạy qua job riêng, không trong lúc deploy." },
+
+    { "type": "heading", "level": 2, "text": "Cấu hình quan trọng" },
+    { "type": "code", "filename": "values.prod.yaml", "lang": "yaml", "code": "replicas: 6\nresources:\n  requests: { cpu: \"500m\", memory: \"512Mi\" }\n  limits:   { cpu: \"1\",    memory: \"1Gi\" }\ndb:\n  poolSize: 20\n  timeout: 5s" },
+
+    { "type": "heading", "level": 2, "text": "Thuật ngữ" },
+    { "type": "definitions", "items": [
+      { "term": "Đối soát (settlement)", "desc": "Quá trình khớp giao dịch nội bộ với sao kê của cổng thanh toán, chạy hằng đêm." },
+      { "term": "Idempotency key", "desc": "Khóa chống trùng; client gửi kèm mỗi request để đảm bảo một giao dịch chỉ tạo một lần." },
+      { "term": "Canary", "desc": "Triển khai bản mới cho một phần nhỏ traffic trước khi mở toàn bộ." }
+    ] },
+
+    { "type": "heading", "level": 2, "text": "Checklist nghiệm thu bàn giao" },
+    { "type": "checklist", "items": [
+      { "text": "Nhóm Vận hành có quyền truy cập repository, Vault, dashboard", "checked": true },
+      { "text": "Đã chạy thử quy trình deploy trên staging", "checked": true },
+      { "text": "Đã diễn tập xử lý sự cố rollback", "checked": false },
+      { "text": "Đã chuyển quyền on-call trong PagerDuty", "checked": false }
+    ] },
+    { "type": "callout", "variant": "info", "text": "Hai mục chưa tick sẽ hoàn tất trong tuần bàn giao (18–22/12/2026)." }
+  ]
+}

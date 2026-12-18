@@ -29,6 +29,12 @@ async function main() {
     await page.goto(pathToFileURL(path.resolve(inPath)).href, {
       waitUntil: "networkidle",
     });
+    await page
+      .waitForFunction(
+        "() => !document.querySelector('.mermaid') || document.documentElement.dataset.mermaidReady === '1'",
+        { timeout: 8000 }
+      )
+      .catch(() => {});
     await page.pdf({
       path: outPath,
       format: "A4",

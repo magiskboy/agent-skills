@@ -23,6 +23,12 @@ dung**, không theo hình thức.
 | Mục lục | `toc` | Đặt sau cover; tự sinh từ heading. |
 | Ngắt trang trong PDF | `page_break` | Trước một mục lớn/phụ lục. |
 | Phân tách thị giác | `divider` | Dùng tiết kiệm. |
+| Thông tin tài liệu/bàn giao | `metadata` | Bảng key/value: Dịch vụ, Phiên bản, Người bàn giao… |
+| Chỉ số/KPI nổi bật | `stats` | Dãy tile; 2–4 cái mỗi hàng. Con số là chính. |
+| Quy trình/runbook | `steps` | Mỗi bước có tiêu đề + chi tiết (+code). |
+| Nghiệm thu/bàn giao | `checklist` | Mục có trạng thái ✓; không thay cho `list` thường. |
+| Thuật ngữ/glossary | `definitions` | Cặp thuật ngữ – định nghĩa. |
+| Sơ đồ kiến trúc/luồng | `diagram` | Mermaid (cần CDN); offline thì dùng `figure` SVG. |
 
 ## Thứ tự & cấu trúc
 

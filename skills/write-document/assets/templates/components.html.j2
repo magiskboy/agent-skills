@@ -44,7 +44,10 @@
 {%- endmacro %}
 
 {% macro code(b) -%}
-<pre class="doc-code"><code{% if b.lang %} class="language-{{ b.lang }}"{% endif %}>{{ b.code }}</code></pre>
+<div class="doc-codewrap">
+{% if b.filename %}  <div class="doc-codename">{{ b.filename }}</div>
+{% endif %}  <pre class="doc-code"><code{% if b.lang %} class="language-{{ b.lang }}"{% endif %}>{{ b.code }}</code></pre>
+</div>
 {%- endmacro %}
 
 {% macro blockquote(b) -%}
@@ -66,4 +69,48 @@
 {% for e in b.entries %}    <li class="doc-toc__l{{ e.level }}"><a href="#{{ e.id }}">{{ e.text }}</a></li>
 {% endfor %}  </ul>
 </nav>
+{%- endmacro %}
+
+{# ---- component kỹ thuật ---- #}
+
+{% macro metadata(b) -%}
+<dl class="doc-meta">
+{% for f in b.fields %}  <div class="doc-meta__row"><dt>{{ f.label }}</dt><dd>{{ f.value | md }}</dd></div>
+{% endfor %}</dl>
+{%- endmacro %}
+
+{% macro stats(b) -%}
+<div class="doc-stats">
+{% for s in b['items'] %}  <div class="doc-stat"><div class="doc-stat__value">{{ s.value }}</div><div class="doc-stat__label">{{ s.label }}</div>{% if s.note %}<div class="doc-stat__note">{{ s.note | md }}</div>{% endif %}</div>
+{% endfor %}</div>
+{%- endmacro %}
+
+{% macro steps(b) -%}
+<ol class="doc-steps">
+{% for s in b['items'] %}  <li class="doc-step">
+    <div class="doc-step__title">{{ s.title }}</div>
+{% if s.text %}    <div class="doc-step__body">{{ s.text | md }}</div>
+{% endif %}{% if s.code %}    <pre class="doc-code"><code{% if s.lang %} class="language-{{ s.lang }}"{% endif %}>{{ s.code }}</code></pre>
+{% endif %}  </li>
+{% endfor %}</ol>
+{%- endmacro %}
+
+{% macro checklist(b) -%}
+<ul class="doc-checklist">
+{% for it in b['items'] %}  <li class="doc-check{% if it.checked %} is-checked{% endif %}"><span class="doc-check__box">{{ '✓' if it.checked else '' }}</span><span class="doc-check__text">{{ it.text | md }}</span></li>
+{% endfor %}</ul>
+{%- endmacro %}
+
+{% macro definitions(b) -%}
+<dl class="doc-defs">
+{% for d in b['items'] %}  <dt>{{ d.term }}</dt>
+  <dd>{{ d.desc | md }}</dd>
+{% endfor %}</dl>
+{%- endmacro %}
+
+{% macro diagram(b) -%}
+<figure class="doc-diagram">
+  <pre class="mermaid">{{ b.code }}</pre>
+{% if b.caption %}  <figcaption>{{ b.caption | md }}</figcaption>
+{% endif %}</figure>
 {%- endmacro %}

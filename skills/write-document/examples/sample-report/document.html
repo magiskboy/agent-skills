@@ -196,6 +196,98 @@ code {
 .doc-toc .doc-toc__l3 { margin-left: var(--sp-4); font-size: var(--fs-small); }
 .doc-toc a { text-decoration: none; color: var(--ink); }
 
+/* ---- metadata (key/value) ---- */
+.doc-meta {
+  margin: var(--sp-3) 0 var(--sp-4);
+  font-family: var(--font-head);
+  font-size: var(--fs-small);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.doc-meta__row { display: flex; border-top: 1px solid var(--line); }
+.doc-meta__row:first-child { border-top: none; }
+.doc-meta dt {
+  flex: 0 0 30%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+  padding: var(--sp-2) var(--sp-3);
+  margin: 0;
+}
+.doc-meta dd { flex: 1; padding: var(--sp-2) var(--sp-3); margin: 0; }
+
+/* ---- stats (KPI tiles) ---- */
+.doc-stats { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin: var(--sp-4) 0; }
+.doc-stat {
+  flex: 1 1 140px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: var(--sp-3) var(--sp-4);
+  background: #fafbfc;
+}
+.doc-stat__value { font-family: var(--font-head); font-size: 20pt; font-weight: 700; color: var(--accent); line-height: 1.1; }
+.doc-stat__label { font-family: var(--font-head); font-size: var(--fs-small); color: var(--ink-soft); margin-top: var(--sp-1); }
+.doc-stat__note { font-size: var(--fs-small); color: var(--muted); margin-top: var(--sp-1); }
+
+/* ---- steps (procedure) ---- */
+.doc-steps { counter-reset: step; list-style: none; margin: var(--sp-3) 0; padding: 0; }
+.doc-step { counter-increment: step; position: relative; padding: 0 0 var(--sp-3) var(--sp-6); margin: 0 0 var(--sp-2); }
+.doc-step::before {
+  content: counter(step);
+  position: absolute; left: 0; top: 0;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-family: var(--font-head); font-weight: 700; font-size: var(--fs-small);
+  display: flex; align-items: center; justify-content: center;
+}
+.doc-step__title { font-family: var(--font-head); font-weight: 700; padding-top: 3px; }
+.doc-step__body { margin-top: var(--sp-1); }
+
+/* ---- checklist ---- */
+.doc-checklist { list-style: none; margin: var(--sp-3) 0; padding: 0; }
+.doc-check { display: flex; align-items: flex-start; gap: var(--sp-2); margin: var(--sp-1) 0; }
+.doc-check__box {
+  flex: 0 0 18px; width: 18px; height: 18px;
+  border: 1.5px solid var(--muted); border-radius: 4px;
+  font-size: 12px; line-height: 15px; text-align: center;
+  color: var(--ok-bd); font-weight: 700;
+}
+.doc-check.is-checked .doc-check__box { border-color: var(--ok-bd); background: var(--ok-bg); }
+.doc-check.is-checked .doc-check__text { color: var(--ink-soft); }
+
+/* ---- definitions (glossary) ---- */
+.doc-defs { margin: var(--sp-3) 0; }
+.doc-defs dt { font-family: var(--font-head); font-weight: 700; color: var(--accent); margin-top: var(--sp-2); }
+.doc-defs dd { margin: 0 0 var(--sp-1) var(--sp-4); }
+
+/* ---- code block with filename ---- */
+.doc-codewrap { margin: var(--sp-3) 0; }
+.doc-codename {
+  font-family: var(--font-mono); font-size: var(--fs-small); color: var(--muted);
+  background: #eef1f4; border: 1px solid var(--line); border-bottom: none;
+  padding: var(--sp-1) var(--sp-3); border-radius: 4px 4px 0 0;
+}
+.doc-codewrap .doc-code { margin: 0; border-radius: 0 0 4px 4px; }
+
+/* ---- diagram (Mermaid) ---- */
+.doc-diagram { margin: var(--sp-4) 0; text-align: center; }
+.doc-diagram pre.mermaid {
+  font-family: var(--font-mono); font-size: var(--fs-small); color: var(--ink-soft);
+  text-align: left; background: #f6f8fa; border: 1px solid var(--line);
+  border-radius: 4px; padding: var(--sp-3); white-space: pre; overflow-x: auto;
+}
+.doc-diagram pre.mermaid[data-processed] {
+  background: none; border: none; padding: 0; white-space: normal;
+  display: inline-block; max-width: 100%;
+}
+.doc-diagram figcaption {
+  counter-increment: fig;
+  font-family: var(--font-head); font-size: var(--fs-small); color: var(--muted);
+  margin-top: var(--sp-2);
+}
+.doc-diagram figcaption::before { content: "Hình " counter(fig) ". "; color: var(--accent); font-weight: 700; }
+
 /* ---- page break utility ---- */
 .page-break { break-before: page; }
 
@@ -206,6 +298,7 @@ code {
   a { color: inherit; }
   h1.doc-h, h2.doc-h, h3.doc-h { break-after: avoid; }
   .doc-table, .doc-figure, .doc-callout, .doc-code, .doc-quote { break-inside: avoid; }
+  .doc-meta, .doc-stat, .doc-step, .doc-diagram, .doc-codewrap { break-inside: avoid; }
   tr, img { break-inside: avoid; }
 }
 
@@ -280,5 +373,6 @@ code {
 <hr class="doc-divider">
 <p class="doc-p">Liên hệ phòng Tài chính để xem số liệu chi tiết: xem thêm tại <a href="https://example.com/finance">cổng nội bộ</a>.</p>
   </main>
+
 </body>
 </html>

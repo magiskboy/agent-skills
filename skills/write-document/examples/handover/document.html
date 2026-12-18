@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tài liệu bàn giao dịch vụ Payment API</title>
+  <style>
+/* =====================================================================
+   write-document — design system cho tài liệu (in ấn & màn hình)
+   Nền sáng, thân thiện in ấn. Một màu nhấn (navy). Body serif, heading sans.
+   ===================================================================== */
+
+:root {
+  /* type scale */
+  --fs-base: 11pt;
+  --fs-small: 9.5pt;
+  --fs-h1: 22pt;
+  --fs-h2: 15pt;
+  --fs-h3: 12.5pt;
+  --lh: 1.55;
+
+  /* spacing scale */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 18px;
+  --sp-5: 28px;
+  --sp-6: 44px;
+
+  /* color — low-chroma, print-friendly */
+  --ink: #1a1a1a;
+  --ink-soft: #4a4a4a;
+  --muted: #777;
+  --line: #e2e2e2;
+  --bg: #ffffff;
+  --accent: #1f3a5f;      /* navy */
+  --accent-soft: #eef2f7;
+
+  /* callout tints */
+  --info-bd: #1f3a5f;   --info-bg: #eef2f7;
+  --warn-bd: #9a6b00;   --warn-bg: #fdf6e6;
+  --ok-bd:   #2f6f3e;   --ok-bg:   #edf6ef;
+  --danger-bd:#9b2c2c;  --danger-bg:#fbecec;
+
+  --measure: 72ch;        /* độ rộng dòng đọc dễ chịu */
+
+  --font-body: Georgia, "Times New Roman", "Noto Serif", serif;
+  --font-head: system-ui, "Segoe UI", Roboto, Arial, "Noto Sans", sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+  counter-reset: h2 fig;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: var(--fs-base); }
+
+body {
+  margin: 0 auto;
+  max-width: var(--measure);
+  padding: var(--sp-6) var(--sp-5);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: var(--lh);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---- cover / tiêu đề tài liệu ---- */
+.cover { margin-bottom: var(--sp-6); }
+.cover-title {
+  font-family: var(--font-head);
+  font-size: var(--fs-h1);
+  line-height: 1.15;
+  color: var(--accent);
+  margin: 0 0 var(--sp-2);
+  font-weight: 700;
+}
+.cover-subtitle { font-size: 13pt; color: var(--ink-soft); margin: 0 0 var(--sp-3); }
+.cover-meta { font-family: var(--font-head); font-size: var(--fs-small); color: var(--muted); }
+.cover-meta span + span::before { content: " · "; }
+
+/* ---- headings ---- */
+.doc-h { font-family: var(--font-head); color: var(--ink); line-height: 1.25; }
+h1.doc-h { font-size: var(--fs-h1); margin: var(--sp-6) 0 var(--sp-3); color: var(--accent); }
+h2.doc-h {
+  font-size: var(--fs-h2);
+  margin: var(--sp-5) 0 var(--sp-2);
+  padding-bottom: var(--sp-1);
+  border-bottom: 1px solid var(--line);
+  counter-increment: h2;
+  counter-reset: h3;
+}
+h2.doc-h::before { content: counter(h2) ". "; color: var(--accent); font-weight: 700; }
+h3.doc-h { font-size: var(--fs-h3); margin: var(--sp-4) 0 var(--sp-2); counter-increment: h3; }
+h3.doc-h::before { content: counter(h2) "." counter(h3) " "; color: var(--accent); }
+h4.doc-h, h5.doc-h, h6.doc-h { font-size: var(--fs-base); margin: var(--sp-3) 0 var(--sp-1); }
+
+/* ---- paragraph & inline ---- */
+.doc-p { margin: 0 0 var(--sp-3); }
+a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--accent-soft);
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+/* ---- lists ---- */
+.doc-list { margin: 0 0 var(--sp-3) var(--sp-4); padding: 0; }
+.doc-list li { margin: var(--sp-1) 0; }
+
+/* ---- table ---- */
+.doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--sp-3) 0 var(--sp-4);
+  font-size: var(--fs-small);
+  font-family: var(--font-head);
+}
+.doc-table caption {
+  caption-side: bottom;
+  color: var(--muted);
+  font-size: var(--fs-small);
+  text-align: left;
+  padding-top: var(--sp-2);
+}
+.doc-table th, .doc-table td {
+  border: 1px solid var(--line);
+  padding: var(--sp-2) var(--sp-3);
+  text-align: left;
+  vertical-align: top;
+}
+.doc-table thead th { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.doc-table tbody tr:nth-child(even) { background: #fafbfc; }
+
+/* ---- figure ---- */
+.doc-figure { margin: var(--sp-4) 0; text-align: center; }
+.doc-figure img { max-width: 100%; height: auto; border: 1px solid var(--line); }
+.doc-figure figcaption {
+  counter-increment: fig;
+  font-family: var(--font-head);
+  font-size: var(--fs-small);
+  color: var(--muted);
+  margin-top: var(--sp-2);
+}
+.doc-figure figcaption::before { content: "Hình " counter(fig) ". "; color: var(--accent); font-weight: 700; }
+
+/* ---- callout ---- */
+.doc-callout {
+  margin: var(--sp-3) 0;
+  padding: var(--sp-3) var(--sp-4);
+  border-left: 4px solid var(--info-bd);
+  background: var(--info-bg);
+  border-radius: 0 4px 4px 0;
+}
+.doc-callout__title { font-family: var(--font-head); font-weight: 700; margin: 0 0 var(--sp-1); }
+.doc-callout__body { margin: 0; }
+.doc-callout--warning { border-left-color: var(--warn-bd); background: var(--warn-bg); }
+.doc-callout--success { border-left-color: var(--ok-bd);   background: var(--ok-bg); }
+.doc-callout--danger  { border-left-color: var(--danger-bd); background: var(--danger-bg); }
+
+/* ---- code block ---- */
+.doc-code {
+  margin: var(--sp-3) 0;
+  padding: var(--sp-3) var(--sp-4);
+  background: #f6f8fa;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow-x: auto;
+  font-size: var(--fs-small);
+}
+.doc-code code { background: none; padding: 0; }
+
+/* ---- blockquote ---- */
+.doc-quote {
+  margin: var(--sp-3) 0;
+  padding: var(--sp-2) var(--sp-4);
+  border-left: 3px solid var(--line);
+  color: var(--ink-soft);
+  font-style: italic;
+}
+.doc-quote cite { display: block; font-style: normal; font-size: var(--fs-small); color: var(--muted); margin-top: var(--sp-1); }
+
+/* ---- divider ---- */
+.doc-divider { border: none; border-top: 1px solid var(--line); margin: var(--sp-5) 0; }
+
+/* ---- table of contents ---- */
+.doc-toc { margin: var(--sp-4) 0 var(--sp-5); font-family: var(--font-head); }
+.doc-toc__title { font-size: var(--fs-h3); color: var(--accent); margin: 0 0 var(--sp-2); }
+.doc-toc ul { list-style: none; margin: 0; padding: 0; }
+.doc-toc li { margin: var(--sp-1) 0; }
+.doc-toc .doc-toc__l2 { margin-left: 0; }
+.doc-toc .doc-toc__l3 { margin-left: var(--sp-4); font-size: var(--fs-small); }
+.doc-toc a { text-decoration: none; color: var(--ink); }
+
+/* ---- metadata (key/value) ---- */
+.doc-meta {
+  margin: var(--sp-3) 0 var(--sp-4);
+  font-family: var(--font-head);
+  font-size: var(--fs-small);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.doc-meta__row { display: flex; border-top: 1px solid var(--line); }
+.doc-meta__row:first-child { border-top: none; }
+.doc-meta dt {
+  flex: 0 0 30%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+  padding: var(--sp-2) var(--sp-3);
+  margin: 0;
+}
+.doc-meta dd { flex: 1; padding: var(--sp-2) var(--sp-3); margin: 0; }
+
+/* ---- stats (KPI tiles) ---- */
+.doc-stats { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin: var(--sp-4) 0; }
+.doc-stat {
+  flex: 1 1 140px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: var(--sp-3) var(--sp-4);
+  background: #fafbfc;
+}
+.doc-stat__value { font-family: var(--font-head); font-size: 20pt; font-weight: 700; color: var(--accent); line-height: 1.1; }
+.doc-stat__label { font-family: var(--font-head); font-size: var(--fs-small); color: var(--ink-soft); margin-top: var(--sp-1); }
+.doc-stat__note { font-size: var(--fs-small); color: var(--muted); margin-top: var(--sp-1); }
+
+/* ---- steps (procedure) ---- */
+.doc-steps { counter-reset: step; list-style: none; margin: var(--sp-3) 0; padding: 0; }
+.doc-step { counter-increment: step; position: relative; padding: 0 0 var(--sp-3) var(--sp-6); margin: 0 0 var(--sp-2); }
+.doc-step::before {
+  content: counter(step);
+  position: absolute; left: 0; top: 0;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-family: var(--font-head); font-weight: 700; font-size: var(--fs-small);
+  display: flex; align-items: center; justify-content: center;
+}
+.doc-step__title { font-family: var(--font-head); font-weight: 700; padding-top: 3px; }
+.doc-step__body { margin-top: var(--sp-1); }
+
+/* ---- checklist ---- */
+.doc-checklist { list-style: none; margin: var(--sp-3) 0; padding: 0; }
+.doc-check { display: flex; align-items: flex-start; gap: var(--sp-2); margin: var(--sp-1) 0; }
+.doc-check__box {
+  flex: 0 0 18px; width: 18px; height: 18px;
+  border: 1.5px solid var(--muted); border-radius: 4px;
+  font-size: 12px; line-height: 15px; text-align: center;
+  color: var(--ok-bd); font-weight: 700;
+}
+.doc-check.is-checked .doc-check__box { border-color: var(--ok-bd); background: var(--ok-bg); }
+.doc-check.is-checked .doc-check__text { color: var(--ink-soft); }
+
+/* ---- definitions (glossary) ---- */
+.doc-defs { margin: var(--sp-3) 0; }
+.doc-defs dt { font-family: var(--font-head); font-weight: 700; color: var(--accent); margin-top: var(--sp-2); }
+.doc-defs dd { margin: 0 0 var(--sp-1) var(--sp-4); }
+
+/* ---- code block with filename ---- */
+.doc-codewrap { margin: var(--sp-3) 0; }
+.doc-codename {
+  font-family: var(--font-mono); font-size: var(--fs-small); color: var(--muted);
+  background: #eef1f4; border: 1px solid var(--line); border-bottom: none;
+  padding: var(--sp-1) var(--sp-3); border-radius: 4px 4px 0 0;
+}
+.doc-codewrap .doc-code { margin: 0; border-radius: 0 0 4px 4px; }
+
+/* ---- diagram (Mermaid) ---- */
+.doc-diagram { margin: var(--sp-4) 0; text-align: center; }
+.doc-diagram pre.mermaid {
+  font-family: var(--font-mono); font-size: var(--fs-small); color: var(--ink-soft);
+  text-align: left; background: #f6f8fa; border: 1px solid var(--line);
+  border-radius: 4px; padding: var(--sp-3); white-space: pre; overflow-x: auto;
+}
+.doc-diagram pre.mermaid[data-processed] {
+  background: none; border: none; padding: 0; white-space: normal;
+  display: inline-block; max-width: 100%;
+}
+.doc-diagram figcaption {
+  counter-increment: fig;
+  font-family: var(--font-head); font-size: var(--fs-small); color: var(--muted);
+  margin-top: var(--sp-2);
+}
+.doc-diagram figcaption::before { content: "Hình " counter(fig) ". "; color: var(--accent); font-weight: 700; }
+
+/* ---- page break utility ---- */
+.page-break { break-before: page; }
+
+/* ---- print / PDF ---- */
+@page { size: A4; }
+@media print {
+  body { max-width: none; padding: 0; }
+  a { color: inherit; }
+  h1.doc-h, h2.doc-h, h3.doc-h { break-after: avoid; }
+  .doc-table, .doc-figure, .doc-callout, .doc-code, .doc-quote { break-inside: avoid; }
+  .doc-meta, .doc-stat, .doc-step, .doc-diagram, .doc-codewrap { break-inside: avoid; }
+  tr, img { break-inside: avoid; }
+}
+
+  </style>
+</head>
+<body>
+  
+  <header class="cover">
+    <h1 class="cover-title">Tài liệu bàn giao dịch vụ Payment API</h1>
+    <p class="cover-subtitle">Từ nhóm Platform sang nhóm Vận hành</p>
+    
+    <p class="cover-meta">
+      <span>Nguyễn Văn A</span>
+      <span>2026-12-18</span>
+    </p>
+    
+  </header>
+  
+  <main>
+<dl class="doc-meta">
+  <div class="doc-meta__row"><dt>Dịch vụ</dt><dd><code>payment-api</code></dd></div>
+  <div class="doc-meta__row"><dt>Phiên bản</dt><dd>v2.4.0</dd></div>
+  <div class="doc-meta__row"><dt>Repository</dt><dd><a href="https://github.com/acme/payment-api">github.com/acme/payment-api</a></dd></div>
+  <div class="doc-meta__row"><dt>Người bàn giao</dt><dd>Nguyễn Văn A (Platform)</dd></div>
+  <div class="doc-meta__row"><dt>Người tiếp nhận</dt><dd>Trần Thị B (Vận hành)</dd></div>
+  <div class="doc-meta__row"><dt>Trạng thái</dt><dd><strong>Production</strong> — 1.2M request/ngày</dd></div>
+</dl>
+<nav class="doc-toc">
+  <h2 class="doc-toc__title">Mục lục</h2>
+  <ul>
+    <li class="doc-toc__l2"><a href="#sec-2">Tổng quan</a></li>
+    <li class="doc-toc__l2"><a href="#sec-5">Kiến trúc</a></li>
+    <li class="doc-toc__l2"><a href="#sec-7">Triển khai</a></li>
+    <li class="doc-toc__l2"><a href="#sec-10">Cấu hình quan trọng</a></li>
+    <li class="doc-toc__l2"><a href="#sec-12">Thuật ngữ</a></li>
+    <li class="doc-toc__l2"><a href="#sec-14">Checklist nghiệm thu bàn giao</a></li>
+  </ul>
+</nav>
+<h2 id="sec-2" class="doc-h doc-h2">Tổng quan</h2>
+<p class="doc-p"><code>payment-api</code> xử lý khởi tạo và đối soát giao dịch cho toàn hệ thống. Tài liệu này bàn giao quyền vận hành, kèm quy trình triển khai, giám sát và xử lý sự cố.</p>
+<div class="doc-stats">
+  <div class="doc-stat"><div class="doc-stat__value">99.95%</div><div class="doc-stat__label">Uptime (90 ngày)</div><div class="doc-stat__note">SLA cam kết 99.9%</div></div>
+  <div class="doc-stat"><div class="doc-stat__value">142ms</div><div class="doc-stat__label">p95 latency</div></div>
+  <div class="doc-stat"><div class="doc-stat__value">1.2M</div><div class="doc-stat__label">Request/ngày</div></div>
+  <div class="doc-stat"><div class="doc-stat__value">6</div><div class="doc-stat__label">Service phụ thuộc</div></div>
+</div>
+<h2 id="sec-5" class="doc-h doc-h2">Kiến trúc</h2>
+<figure class="doc-diagram">
+  <pre class="mermaid">flowchart LR
+  C[Client] --&gt; G[API Gateway]
+  G --&gt; P[payment-api]
+  P --&gt; DB[(Postgres)]
+  P --&gt; Q[Kafka]
+  Q --&gt; S[settlement-worker]</pre>
+  <figcaption>Luồng xử lý một giao dịch thanh toán</figcaption>
+</figure>
+<h2 id="sec-7" class="doc-h doc-h2">Triển khai</h2>
+<ol class="doc-steps">
+  <li class="doc-step">
+    <div class="doc-step__title">Lấy cấu hình môi trường</div>
+    <div class="doc-step__body">Biến môi trường nằm trong Vault, path <code>secret/payment-api/prod</code>.</div>
+  </li>
+  <li class="doc-step">
+    <div class="doc-step__title">Build image</div>
+    <div class="doc-step__body">CI tự build khi merge vào <code>main</code>.</div>
+    <pre class="doc-code"><code class="language-bash">docker build -t payment-api:$(git rev-parse --short HEAD) .</code></pre>
+  </li>
+  <li class="doc-step">
+    <div class="doc-step__title">Deploy</div>
+    <div class="doc-step__body">Dùng Helm, luôn deploy <strong>canary 10%</strong> trước khi mở full.</div>
+    <pre class="doc-code"><code class="language-bash">helm upgrade payment-api ./chart -f values.prod.yaml</code></pre>
+  </li>
+  <li class="doc-step">
+    <div class="doc-step__title">Kiểm tra sau deploy</div>
+    <div class="doc-step__body">Xác nhận healthcheck và dashboard không có lỗi tăng đột biến.</div>
+  </li>
+</ol>
+<div class="doc-callout doc-callout--danger">
+  <p class="doc-callout__title">Cảnh báo</p>
+  <p class="doc-callout__body"><strong>Không</strong> chạy migration DB khi đang giờ cao điểm (9–11h, 14–16h). Migration phải chạy qua job riêng, không trong lúc deploy.</p>
+</div>
+<h2 id="sec-10" class="doc-h doc-h2">Cấu hình quan trọng</h2>
+<div class="doc-codewrap">
+  <div class="doc-codename">values.prod.yaml</div>
+  <pre class="doc-code"><code class="language-yaml">replicas: 6
+resources:
+  requests: { cpu: &#34;500m&#34;, memory: &#34;512Mi&#34; }
+  limits:   { cpu: &#34;1&#34;,    memory: &#34;1Gi&#34; }
+db:
+  poolSize: 20
+  timeout: 5s</code></pre>
+</div>
+<h2 id="sec-12" class="doc-h doc-h2">Thuật ngữ</h2>
+<dl class="doc-defs">
+  <dt>Đối soát (settlement)</dt>
+  <dd>Quá trình khớp giao dịch nội bộ với sao kê của cổng thanh toán, chạy hằng đêm.</dd>
+  <dt>Idempotency key</dt>
+  <dd>Khóa chống trùng; client gửi kèm mỗi request để đảm bảo một giao dịch chỉ tạo một lần.</dd>
+  <dt>Canary</dt>
+  <dd>Triển khai bản mới cho một phần nhỏ traffic trước khi mở toàn bộ.</dd>
+</dl>
+<h2 id="sec-14" class="doc-h doc-h2">Checklist nghiệm thu bàn giao</h2>
+<ul class="doc-checklist">
+  <li class="doc-check is-checked"><span class="doc-check__box">✓</span><span class="doc-check__text">Nhóm Vận hành có quyền truy cập repository, Vault, dashboard</span></li>
+  <li class="doc-check is-checked"><span class="doc-check__box">✓</span><span class="doc-check__text">Đã chạy thử quy trình deploy trên staging</span></li>
+  <li class="doc-check"><span class="doc-check__box"></span><span class="doc-check__text">Đã diễn tập xử lý sự cố rollback</span></li>
+  <li class="doc-check"><span class="doc-check__box"></span><span class="doc-check__text">Đã chuyển quyền on-call trong PagerDuty</span></li>
+</ul>
+<div class="doc-callout doc-callout--info">
+  <p class="doc-callout__body">Hai mục chưa tick sẽ hoàn tất trong tuần bàn giao (18–22/12/2026).</p>
+</div>
+  </main>
+
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'strict' });
+    try { await mermaid.run({ querySelector: '.mermaid' }); } catch (e) {}
+    document.documentElement.dataset.mermaidReady = '1';
+  </script>
+
+</body>
+</html>
