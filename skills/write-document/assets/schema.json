@@ -1,0 +1,118 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "write-document content spec",
+  "type": "object",
+  "required": ["meta", "blocks"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["title"],
+      "additionalProperties": true,
+      "properties": {
+        "title":    { "type": "string" },
+        "subtitle": { "type": "string" },
+        "author":   { "type": "string" },
+        "date":     { "type": "string" },
+        "lang":     { "type": "string", "default": "vi" },
+        "doc_type": {
+          "type": "string",
+          "description": "Loại tài liệu — xem references/document-types.md",
+          "enum": ["report", "proposal", "how-to", "sop", "minutes", "letter", "generic"]
+        }
+      }
+    },
+    "blocks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["type"],
+        "properties": { "type": { "type": "string" } },
+        "allOf": [
+          {
+            "if":   { "properties": { "type": { "const": "heading" } } },
+            "then": {
+              "required": ["level", "text"],
+              "properties": {
+                "level": { "type": "integer", "minimum": 1, "maximum": 6 },
+                "text":  { "type": "string" },
+                "id":    { "type": "string" }
+              }
+            }
+          },
+          {
+            "if":   { "properties": { "type": { "const": "paragraph" } } },
+            "then": { "required": ["text"], "properties": { "text": { "type": "string" } } }
+          },
+          {
+            "if":   { "properties": { "type": { "const": "list" } } },
+            "then": {
+              "required": ["items"],
+              "properties": {
+                "ordered": { "type": "boolean" },
+                "items":   { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+              }
+            }
+          },
+          {
+            "if":   { "properties": { "type": { "const": "table" } } },
+            "then": {
+              "required": ["rows"],
+              "properties": {
+                "columns": { "type": "array", "items": { "type": "string" } },
+                "rows":    { "type": "array", "items": { "type": "array", "items": { "type": "string" } }, "minItems": 1 },
+                "caption": { "type": "string" }
+              }
+            }
+          },
+          {
+            "if":   { "properties": { "type": { "enum": ["figure", "image"] } } },
+            "then": {
+              "required": ["src"],
+              "properties": {
+                "src":     { "type": "string" },
+                "alt":     { "type": "string" },
+                "caption": { "type": "string" }
+              }
+            }
+          },
+          {
+            "if":   { "properties": { "type": { "const": "callout" } } },
+            "then": {
+              "required": ["text"],
+              "properties": {
+                "variant": { "type": "string", "enum": ["info", "warning", "success", "danger"] },
+                "title":   { "type": "string" },
+                "text":    { "type": "string" }
+              }
+            }
+          },
+          {
+            "if":   { "properties": { "type": { "const": "code" } } },
+            "then": {
+              "required": ["code"],
+              "properties": { "code": { "type": "string" }, "lang": { "type": "string" } }
+            }
+          },
+          {
+            "if":   { "properties": { "type": { "const": "blockquote" } } },
+            "then": {
+              "required": ["text"],
+              "properties": { "text": { "type": "string" }, "cite": { "type": "string" } }
+            }
+          },
+          {
+            "if":   { "properties": { "type": { "const": "toc" } } },
+            "then": {
+              "properties": {
+                "title":     { "type": "string" },
+                "max_level": { "type": "integer", "minimum": 1, "maximum": 6 }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

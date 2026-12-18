@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "title": "Báo cáo kết quả kinh doanh Quý 4/2026",
+    "subtitle": "Phòng Tài chính — Công ty Ví dụ",
+    "author": "Nguyễn Văn A",
+    "date": "2026-12-18",
+    "doc_type": "report",
+    "lang": "vi"
+  },
+  "blocks": [
+    { "type": "toc", "title": "Mục lục", "max_level": 3 },
+
+    { "type": "heading", "level": 2, "text": "Tóm tắt" },
+    { "type": "paragraph", "text": "Quý 4 ghi nhận doanh thu **120 tỷ đồng**, tăng *12%* so với quý trước, chủ yếu nhờ nhóm sản phẩm mới. Biên lợi nhuận cải thiện nhờ tối ưu chi phí vận hành." },
+    { "type": "callout", "variant": "success", "title": "Kết luận chính", "text": "Hoàn thành **103%** kế hoạch doanh thu năm. Đề xuất giữ nguyên chiến lược cho Quý 1/2027." },
+
+    { "type": "heading", "level": 2, "text": "Kết quả tài chính" },
+    { "type": "paragraph", "text": "Chi tiết các chỉ tiêu chính trong quý được tổng hợp ở bảng dưới." },
+    { "type": "table",
+      "columns": ["Hạng mục", "Quý 3", "Quý 4", "Thay đổi"],
+      "rows": [
+        ["Doanh thu", "107 tỷ", "120 tỷ", "+12%"],
+        ["Chi phí", "78 tỷ", "80 tỷ", "+3%"],
+        ["Lợi nhuận gộp", "29 tỷ", "40 tỷ", "+38%"]
+      ],
+      "caption": "So sánh chỉ tiêu tài chính Quý 3 và Quý 4/2026" },
+    { "type": "figure", "src": "chart.svg", "alt": "Biểu đồ cột doanh thu theo tháng", "caption": "Doanh thu theo tháng (T8–T12), đơn vị: tỷ đồng" },
+
+    { "type": "heading", "level": 2, "text": "Phân tích" },
+    { "type": "heading", "level": 3, "text": "Động lực tăng trưởng" },
+    { "type": "list", "ordered": false, "items": [
+      "Nhóm sản phẩm mới đóng góp 18% doanh thu quý",
+      "Chi phí vận hành giảm nhờ tự động hóa quy trình",
+      "Tỷ lệ giữ chân khách hàng đạt 94%"
+    ] },
+    { "type": "heading", "level": 3, "text": "Rủi ro" },
+    { "type": "callout", "variant": "warning", "title": "Lưu ý", "text": "Số liệu Quý 4 **chưa qua kiểm toán**; con số cuối cùng có thể lệch trong biên độ ±2%." },
+
+    { "type": "page_break" },
+
+    { "type": "heading", "level": 2, "text": "Khuyến nghị" },
+    { "type": "list", "ordered": true, "items": [
+      "Duy trì ngân sách marketing cho nhóm sản phẩm mới",
+      "Mở rộng tự động hóa sang khối chăm sóc khách hàng",
+      "Rà soát lại dự báo dòng tiền trước ngày 15/01/2027"
+    ] },
+    { "type": "blockquote", "text": "Tăng trưởng bền vững đến từ việc giữ chân khách hàng cũ, không chỉ từ khách mới.", "cite": "Trích định hướng chiến lược 2027" },
+    { "type": "divider" },
+    { "type": "paragraph", "text": "Liên hệ phòng Tài chính để xem số liệu chi tiết: xem thêm tại [cổng nội bộ](https://example.com/finance)." }
+  ]
+}
