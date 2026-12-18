@@ -411,13 +411,16 @@ db:
   <p class="doc-callout__body">Hai mục chưa tick sẽ hoàn tất trong tuần bàn giao (18–22/12/2026).</p>
 </div>
   </main>
-
-  <script type="module">
-    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-    mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'strict' });
-    try { await mermaid.run({ querySelector: '.mermaid' }); } catch (e) {}
-    document.documentElement.dataset.mermaidReady = '1';
-  </script>
-
+<script src="mermaid.min.js"></script>
+<script>
+mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'strict' });
+(function () {
+  function done() { document.documentElement.dataset.mermaidReady = '1'; }
+  try {
+    var p = mermaid.run({ querySelector: '.mermaid' });
+    if (p && p.then) { p.then(done, done); } else { done(); }
+  } catch (e) { done(); }
+})();
+</script>
 </body>
 </html>

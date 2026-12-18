@@ -28,7 +28,7 @@ dung**, không theo hình thức.
 | Quy trình/runbook | `steps` | Mỗi bước có tiêu đề + chi tiết (+code). |
 | Nghiệm thu/bàn giao | `checklist` | Mục có trạng thái ✓; không thay cho `list` thường. |
 | Thuật ngữ/glossary | `definitions` | Cặp thuật ngữ – định nghĩa. |
-| Sơ đồ kiến trúc/luồng | `diagram` | Mermaid (cần CDN); offline thì dùng `figure` SVG. |
+| Sơ đồ kiến trúc/luồng | `diagram` | Mermaid, render offline (vendored). `figure` SVG nếu muốn ảnh tĩnh. |
 
 ## Thứ tự & cấu trúc
 

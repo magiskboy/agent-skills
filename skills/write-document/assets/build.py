@@ -16,6 +16,7 @@ import argparse
 import html
 import json
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -26,6 +27,21 @@ from markupsafe import Markup
 ASSETS = Path(__file__).resolve().parent
 TEMPLATES = ASSETS / "templates"
 STYLES = ASSETS / "styles"
+VENDOR = ASSETS / "vendor"
+MERMAID_JS = VENDOR / "mermaid.min.js"
+
+# Script khởi tạo Mermaid (UMD global `mermaid`), đặt flag khi render xong để
+# render_pdf chờ đúng thời điểm.
+_MERMAID_INIT = """<script>
+mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'strict' });
+(function () {
+  function done() { document.documentElement.dataset.mermaidReady = '1'; }
+  try {
+    var p = mermaid.run({ querySelector: '.mermaid' });
+    if (p && p.then) { p.then(done, done); } else { done(); }
+  } catch (e) { done(); }
+})();
+</script>"""
 
 # --- inline markdown -------------------------------------------------------
 
@@ -114,11 +130,33 @@ def render_block(b: dict) -> str:
     return str(fn(b))
 
 
-def render_html(doc: dict) -> str:
+def mermaid_block(doc: dict, out: Path, inline: bool) -> Markup:
+    """Tạo khối <script> Mermaid. Rỗng nếu không có diagram.
+
+    inline=True: nhúng thẳng mermaid.min.js vào HTML (1 file self-contained).
+    inline=False: copy mermaid.min.js vào thư mục out và tham chiếu tương đối.
+    """
+    if not doc["meta"].get("_has_diagram"):
+        return Markup("")
+    if not MERMAID_JS.exists():
+        print(
+            "  Cảnh báo: không thấy assets/vendor/mermaid.min.js — diagram sẽ "
+            "hiện source thay vì sơ đồ.",
+            file=sys.stderr,
+        )
+        return Markup("")
+    if inline:
+        js = MERMAID_JS.read_text(encoding="utf-8")
+        return Markup(f"<script>{js}</script>\n{_MERMAID_INIT}")
+    shutil.copyfile(MERMAID_JS, out / "mermaid.min.js")
+    return Markup(f'<script src="mermaid.min.js"></script>\n{_MERMAID_INIT}')
+
+
+def render_html(doc: dict, mermaid: Markup) -> str:
     body = Markup("\n".join(render_block(b) for b in doc["blocks"]))
     css = Markup((STYLES / "theme.css").read_text(encoding="utf-8"))
     tpl = env.get_template("templates/base.html.j2")
-    return tpl.render(meta=doc["meta"], body=body, css=css)
+    return tpl.render(meta=doc["meta"], body=body, css=css, mermaid_block=mermaid)
 
 
 def render_pdf(html_path: Path, pdf_path: Path) -> bool:
@@ -190,6 +228,12 @@ def main() -> int:
     ap.add_argument("-o", "--out", default="out", help="Thư mục xuất (mặc định: out/)")
     ap.add_argument("--html", action="store_true", help="Chỉ xuất HTML")
     ap.add_argument("--pdf", action="store_true", help="Xuất HTML + PDF")
+    ap.add_argument(
+        "--inline-mermaid",
+        action="store_true",
+        help="Nhúng mermaid.min.js vào HTML (1 file self-contained) thay vì "
+        "copy kèm. Chỉ ảnh hưởng khi tài liệu có diagram.",
+    )
     args = ap.parse_args()
 
     doc = json.loads(Path(args.content).read_text(encoding="utf-8"))
@@ -198,8 +242,9 @@ def main() -> int:
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
+    mermaid = mermaid_block(doc, out, inline=args.inline_mermaid)
     html_path = out / "document.html"
-    html_path.write_text(render_html(doc), encoding="utf-8")
+    html_path.write_text(render_html(doc, mermaid), encoding="utf-8")
     print(f"✓ HTML: {html_path}")
 
     want_pdf = args.pdf or not args.html

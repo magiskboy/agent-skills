@@ -5,3 +5,6 @@ deploy/assets/
 deploy/assets/site.js
 deploy/skills/
 __pycache__
+
+# write-document: bản mermaid copy vào output (sinh lại khi build)
+skills/write-document/examples/**/mermaid.min.js

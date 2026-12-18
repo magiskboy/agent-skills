@@ -1,0 +1,4 @@
+Mermaid 11.17.2 — bundled offline (UMD).
+Source: npm `mermaid` (registry.npmjs.org)
+License: MIT (c) Knut Sveidqvist / mermaid contributors
+Update: npm pack mermaid@<ver>, copy dist/mermaid.min.js here.

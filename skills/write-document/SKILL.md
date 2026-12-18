@@ -102,9 +102,11 @@ File này là **index**. Chỉ đọc reference cần cho bước hiện tại
   - `steps` — quy trình: `items: [{title, text?, code?, lang?}]`.
   - `checklist` — nghiệm thu: `items: [{text, checked?}]`.
   - `definitions` — thuật ngữ: `items: [{term, desc}]`.
-  - `diagram` — sơ đồ Mermaid: `{code, caption?}`. **Cần mạng tới
-    cdn.jsdelivr.net** để render; nếu bị chặn sẽ hiện source Mermaid trong
-    khung (fallback). Môi trường offline nên dùng `figure` với ảnh SVG thay thế.
+  - `diagram` — sơ đồ Mermaid: `{code, caption?}`. Render **offline** nhờ
+    Mermaid vendored sẵn (`assets/vendor/mermaid.min.js`); không cần mạng/CDN.
+    Mặc định `build.py` copy `mermaid.min.js` kèm output; dùng
+    `--inline-mermaid` để nhúng thẳng vào HTML (1 file self-contained). Nếu
+    thiếu file vendored thì tự fallback hiện source Mermaid trong khung.
 - Trong các trường text được dùng **markdown inline**: `**đậm**`, `*nghiêng*`,
   `` `code` ``, `[chữ](https://url)`.
 - `toc` tự sinh mục lục từ các heading (đến `max_level`); heading được tự đánh
