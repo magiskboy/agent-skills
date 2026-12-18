@@ -281,6 +281,31 @@ code {
 }
 .doc-diagram figcaption::before { content: "Hình " counter(fig) ". "; color: var(--accent); font-weight: 700; }
 
+/* ---- chart (Plotly) ---- */
+.doc-chart-fig { margin: var(--sp-4) 0; text-align: center; }
+.doc-chart { width: 100%; }
+.doc-chart-fig figcaption {
+  counter-increment: fig;
+  font-family: var(--font-head); font-size: var(--fs-small); color: var(--muted);
+  margin-top: var(--sp-2);
+}
+.doc-chart-fig figcaption::before { content: "Hình " counter(fig) ". "; color: var(--accent); font-weight: 700; }
+
+/* ---- file tree ---- */
+.doc-tree {
+  font-family: var(--font-mono); font-size: var(--fs-small);
+  margin: var(--sp-3) 0; line-height: 1.6;
+  background: #f6f8fa; border: 1px solid var(--line); border-radius: 4px;
+  padding: var(--sp-3) var(--sp-4);
+}
+.doc-tree__root { font-weight: 700; color: var(--accent); margin-bottom: var(--sp-1); }
+.doc-tree__list { list-style: none; margin: 0; padding-left: 16px; }
+.doc-tree ul.doc-tree__list { border-left: 1px solid var(--line); margin-left: 3px; }
+.doc-tree__item { position: relative; }
+.doc-tree__item.is-dir > .doc-tree__name { font-weight: 700; color: var(--accent); }
+.doc-tree__item.is-file > .doc-tree__name { color: var(--ink); }
+.doc-tree__note { color: var(--muted); margin-left: 6px; }
+
 /* ---- page break utility ---- */
 .page-break { break-before: page; }
 
@@ -292,5 +317,6 @@ code {
   h1.doc-h, h2.doc-h, h3.doc-h { break-after: avoid; }
   .doc-table, .doc-figure, .doc-callout, .doc-code, .doc-quote { break-inside: avoid; }
   .doc-meta, .doc-stat, .doc-step, .doc-diagram, .doc-codewrap { break-inside: avoid; }
+  .doc-chart-fig, .doc-tree { break-inside: avoid; }
   tr, img { break-inside: avoid; }
 }

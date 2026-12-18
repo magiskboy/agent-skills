@@ -31,8 +31,8 @@ async function main() {
     });
     await page
       .waitForFunction(
-        "() => !document.querySelector('.mermaid') || document.documentElement.dataset.mermaidReady === '1'",
-        { timeout: 8000 }
+        "() => (!document.querySelector('.mermaid') && !document.querySelector('.doc-chart')) || document.documentElement.dataset.renderReady === '1'",
+        { timeout: 12000 }
       )
       .catch(() => {});
     await page.pdf({

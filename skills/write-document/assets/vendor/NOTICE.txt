@@ -2,3 +2,8 @@ Mermaid 11.17.2 — bundled offline (UMD).
 Source: npm `mermaid` (registry.npmjs.org)
 License: MIT (c) Knut Sveidqvist / mermaid contributors
 Update: npm pack mermaid@<ver>, copy dist/mermaid.min.js here.
+
+Plotly.js 4.3.1 — bundled offline (plotly.js-dist-min).
+Source: npm `plotly.js-dist-min` (registry.npmjs.org)
+License: MIT (c) Plotly, Inc.
+Update: npm pack plotly.js-dist-min@<ver>, copy plotly.min.js here.

@@ -6,5 +6,6 @@ deploy/assets/site.js
 deploy/skills/
 __pycache__
 
-# write-document: bản mermaid copy vào output (sinh lại khi build)
+# write-document: thư viện copy vào output (sinh lại khi build)
 skills/write-document/examples/**/mermaid.min.js
+skills/write-document/examples/**/plotly.min.js

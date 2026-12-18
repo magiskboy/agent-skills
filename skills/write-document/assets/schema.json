@@ -4,6 +4,20 @@
   "type": "object",
   "required": ["meta", "blocks"],
   "additionalProperties": false,
+  "definitions": {
+    "treeNodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name":     { "type": "string" },
+          "note":     { "type": "string" },
+          "children": { "$ref": "#/definitions/treeNodes" }
+        }
+      }
+    }
+  },
   "properties": {
     "meta": {
       "type": "object",
@@ -191,6 +205,27 @@
             "then": {
               "required": ["code"],
               "properties": { "code": { "type": "string" }, "caption": { "type": "string" } }
+            }
+          },
+          {
+            "if":   { "properties": { "type": { "const": "chart" } } },
+            "then": {
+              "required": ["data"],
+              "properties": {
+                "data":    { "type": "array", "description": "Mảng trace kiểu Plotly" },
+                "layout":  { "type": "object", "description": "Layout Plotly (tùy chọn)" },
+                "caption": { "type": "string" }
+              }
+            }
+          },
+          {
+            "if":   { "properties": { "type": { "enum": ["file-tree", "tree"] } } },
+            "then": {
+              "required": ["items"],
+              "properties": {
+                "root":  { "type": "string" },
+                "items": { "$ref": "#/definitions/treeNodes" }
+              }
             }
           },
           {

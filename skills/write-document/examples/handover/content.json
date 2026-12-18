@@ -28,8 +28,23 @@
       { "value": "6", "label": "Service phụ thuộc" }
     ] },
 
+    { "type": "chart", "caption": "Số request/ngày theo tháng (triệu)", "data": [
+      { "type": "bar", "x": ["T8","T9","T10","T11","T12"], "y": [0.8, 0.9, 1.0, 1.15, 1.2] }
+    ], "layout": { "height": 300, "yaxis": { "title": "triệu req" } } },
+
     { "type": "heading", "level": 2, "text": "Kiến trúc" },
     { "type": "diagram", "caption": "Luồng xử lý một giao dịch thanh toán", "code": "flowchart LR\n  C[Client] --> G[API Gateway]\n  G --> P[payment-api]\n  P --> DB[(Postgres)]\n  P --> Q[Kafka]\n  Q --> S[settlement-worker]" },
+    { "type": "file-tree", "root": "payment-api/", "items": [
+      { "name": "cmd", "children": [ { "name": "server", "note": "entrypoint HTTP" } ] },
+      { "name": "internal", "children": [
+        { "name": "handler", "note": "REST handlers" },
+        { "name": "service", "note": "business logic" },
+        { "name": "repo", "note": "truy cập Postgres" }
+      ] },
+      { "name": "chart", "note": "Helm chart" },
+      { "name": "Dockerfile" },
+      { "name": "values.prod.yaml" }
+    ] },
 
     { "type": "heading", "level": 2, "text": "Triển khai" },
     { "type": "steps", "items": [

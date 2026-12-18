@@ -29,6 +29,8 @@ dung**, không theo hình thức.
 | Nghiệm thu/bàn giao | `checklist` | Mục có trạng thái ✓; không thay cho `list` thường. |
 | Thuật ngữ/glossary | `definitions` | Cặp thuật ngữ – định nghĩa. |
 | Sơ đồ kiến trúc/luồng | `diagram` | Mermaid, render offline (vendored). `figure` SVG nếu muốn ảnh tĩnh. |
+| Biểu đồ số liệu | `chart` | Plotly (`data`/`layout`), render offline. Dùng khi cần trực quan xu hướng/so sánh. |
+| Cấu trúc thư mục/project | `file-tree` | Cây `{name, note?, children?}`; thuần CSS. |
 
 ## Thứ tự & cấu trúc
 

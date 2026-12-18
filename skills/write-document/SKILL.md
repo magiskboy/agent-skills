@@ -4,8 +4,9 @@ description: >-
   Dựng tài liệu văn bản chuẩn hóa từ nội dung có cấu trúc (JSON): báo cáo, đề
   xuất, hướng dẫn, SOP, biên bản, thư/công văn. Người dùng cung cấp nội dung
   dạng block JSON, skill merge với thư viện component HTML (heading, paragraph,
-  list, table, figure, callout, code, blockquote, mục lục) đã style sẵn rồi
-  render ra HTML và PDF (Playwright). Dùng khi cần một tài liệu bố cục nhất
+  list, table, figure, callout, code, blockquote, mục lục, metadata, stats,
+  steps, checklist, definitions, sơ đồ Mermaid, biểu đồ Plotly, cây thư mục)
+  đã style sẵn rồi render ra HTML và PDF (Playwright), chạy offline. Dùng khi cần một tài liệu bố cục nhất
   quán, lặp lại được, xuất PDF tự động. Nếu cần report nhiều biểu đồ/bảng tương
   tác hoặc slide thì dùng skill report-builder. Vietnamese triggers: "viết tài
   liệu", "soạn tài liệu", "tạo tài liệu", "xuất PDF", "làm SOP", "viết đề xuất",
@@ -102,11 +103,14 @@ File này là **index**. Chỉ đọc reference cần cho bước hiện tại
   - `steps` — quy trình: `items: [{title, text?, code?, lang?}]`.
   - `checklist` — nghiệm thu: `items: [{text, checked?}]`.
   - `definitions` — thuật ngữ: `items: [{term, desc}]`.
-  - `diagram` — sơ đồ Mermaid: `{code, caption?}`. Render **offline** nhờ
-    Mermaid vendored sẵn (`assets/vendor/mermaid.min.js`); không cần mạng/CDN.
-    Mặc định `build.py` copy `mermaid.min.js` kèm output; dùng
-    `--inline-mermaid` để nhúng thẳng vào HTML (1 file self-contained). Nếu
-    thiếu file vendored thì tự fallback hiện source Mermaid trong khung.
+  - `diagram` — sơ đồ Mermaid: `{code, caption?}` (flowchart, sequence, state,
+    ER…). Render **offline** nhờ Mermaid vendored (`assets/vendor/mermaid.min.js`).
+  - `chart` — biểu đồ **Plotly**: `{data, layout?, caption?}`, trong đó `data`
+    là mảng trace kiểu Plotly (`{type:"bar", x:[...], y:[...]}`…) và `layout`
+    tùy chọn (ghi đè mặc định). Render **offline** nhờ Plotly vendored
+    (`assets/vendor/plotly.min.js`); màu mặc định đồng bộ accent navy.
+  - `file-tree` (alias `tree`) — cây thư mục: `{root?, items}`, mỗi node
+    `{name, note?, children?}` (có `children` → thư mục). Thuần CSS, offline.
 - Trong các trường text được dùng **markdown inline**: `**đậm**`, `*nghiêng*`,
   `` `code` ``, `[chữ](https://url)`.
 - `toc` tự sinh mục lục từ các heading (đến `max_level`); heading được tự đánh
@@ -123,12 +127,17 @@ File này là **index**. Chỉ đọc reference cần cho bước hiện tại
 python assets/build.py content.json -o out/
 # chỉ HTML
 python assets/build.py content.json -o out/ --html
+# nhúng Mermaid/Plotly vào HTML để ra 1 file self-contained
+python assets/build.py content.json -o out/ --inline-assets
 ```
 
 - Chỉ cần `jinja2` để ra HTML. PDF cần Playwright: `build.py` thử
   `python-playwright` → `node assets/render_pdf.js` (Node Playwright) → nếu
   không có trình duyệt thì vẫn ra HTML và in hướng dẫn "In → Lưu PDF".
 - Có thể chỉ Chromium qua biến môi trường `PW_CHROMIUM_PATH` (cho Node).
+- `diagram`/`chart` dùng thư viện trong `assets/vendor/` (Mermaid, Plotly) →
+  render **offline**, không cần mạng. Mặc định `build.py` copy file `.js` kèm
+  thư mục output; `--inline-assets` nhúng thẳng vào HTML (1 file, nặng hơn).
 
 ## Kiểm tra trước khi bàn giao
 
@@ -142,6 +151,7 @@ python assets/build.py content.json -o out/ --html
 - [examples/sample-report/](examples/sample-report/) — báo cáo: toc, table,
   figure, callout, list, blockquote.
 - [examples/handover/](examples/handover/) — tài liệu bàn giao kỹ thuật:
-  metadata, stats, diagram, steps, code+filename, definitions, checklist.
+  metadata, stats, chart (Plotly), diagram (Mermaid), file-tree, steps,
+  code+filename, definitions, checklist.
 
 Mỗi thư mục có `content.json` kèm `document.html` và `document.pdf` đã render.

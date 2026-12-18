@@ -114,3 +114,26 @@
 {% if b.caption %}  <figcaption>{{ b.caption | md }}</figcaption>
 {% endif %}</figure>
 {%- endmacro %}
+
+{% macro chart(b) -%}
+<figure class="doc-chart-fig">
+  <div class="doc-chart" id="{{ b.id }}"></div>
+  <script type="application/json" class="doc-chart-spec" id="{{ b.id }}-spec">{{ b._spec }}</script>
+{% if b.caption %}  <figcaption>{{ b.caption | md }}</figcaption>
+{% endif %}</figure>
+{%- endmacro %}
+
+{% macro filetree_nodes(nodes) -%}
+<ul class="doc-tree__list">
+{% for n in nodes %}  <li class="doc-tree__item {{ 'is-dir' if n.children else 'is-file' }}"><span class="doc-tree__name">{{ n.name }}{{ '/' if n.children else '' }}</span>{% if n.note %} <span class="doc-tree__note"># {{ n.note }}</span>{% endif %}
+{% if n.children %}  {{ filetree_nodes(n.children) }}
+{% endif %}  </li>
+{% endfor %}</ul>
+{%- endmacro %}
+
+{% macro filetree(b) -%}
+<div class="doc-tree">
+{% if b.root %}  <div class="doc-tree__root">{{ b.root }}</div>
+{% endif %}  {{ filetree_nodes(b['items']) }}
+</div>
+{%- endmacro %}
