@@ -1,0 +1,45 @@
+{
+  "id": "add-slugify-util",
+  "goal": "Thêm hàm slugify(text) vào src/utils/text.py: bỏ dấu tiếng Việt, hạ chữ thường, thay khoảng trắng và ký tự lạ bằng '-', gộp '-' liền nhau.",
+  "context_digest": "src/utils/text.py đã có normalize(); test nằm ở tests/test_text.py dùng pytest. Dự án không dùng thư viện unidecode.",
+  "allowed_paths": [
+    "src/utils/text.py",
+    "tests/test_text.py"
+  ],
+  "forbidden_paths": [
+    ".github/**",
+    "**/*.env",
+    "pyproject.toml"
+  ],
+  "acceptance": [
+    { "cmd": "pytest -q tests/test_text.py", "must": "pass" },
+    { "cmd": "ruff check src/utils/text.py", "must": "pass" }
+  ],
+  "constraints": [
+    "Không thêm dependency mới (tự xử lý bỏ dấu bằng unicodedata).",
+    "Giữ nguyên chữ ký và hành vi của hàm normalize() hiện có."
+  ],
+  "guidance": {
+    "approach": "Chuẩn hóa bằng unicodedata.normalize('NFKD') rồi lọc ký tự, không dùng thư viện ngoài.",
+    "steps": [
+      "Hạ chữ thường và NFKD để tách dấu khỏi ký tự gốc.",
+      "Bỏ các ký tự combining (unicodedata.category == 'Mn').",
+      "Thay mọi cụm ký tự không thuộc [a-z0-9] bằng một '-'.",
+      "Gộp '-' liền nhau và cắt '-' ở hai đầu."
+    ],
+    "hints": [
+      "Dùng unicodedata.combining() để lọc dấu.",
+      "re.sub(r'[^a-z0-9]+', '-', s) cho bước thay thế."
+    ],
+    "pitfalls": [
+      "Chuỗi rỗng hoặc toàn ký tự lạ phải trả '' chứ không được ném lỗi.",
+      "Chữ 'đ' tiếng Việt không bị NFKD tách — xử lý riêng nếu cần."
+    ],
+    "examples": "def slugify(s: str) -> str:\n    # NFKD -> bỏ Mn -> re.sub -> strip('-')\n    ...",
+    "checkpoints": ["Sau khi xong, chạy pytest -q tests/test_text.py phải xanh."]
+  },
+  "definition_of_done": "slugify có mặt, có docstring, và cả hai lệnh acceptance đều pass.",
+  "test_cmd": "pytest -q tests/test_text.py",
+  "risk": "low",
+  "read_only": false
+}
